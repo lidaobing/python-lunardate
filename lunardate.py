@@ -410,9 +410,8 @@ class LunarDate:
 
         offset = int(offset)
 
-        if offset < 0 or offset >= sum(YEAR_DAYS):
-            end_date = cls._start_date + datetime.timedelta(days=sum(YEAR_DAYS))
-            raise ValueError('solar date out of range [{}, {})'.format(cls._start_date, end_date))
+        if offset < 0 or offset >= TOTAL_DAYS:
+            raise ValueError('solar date out of range [{}, {})'.format(cls._start_date, END_DATE))
 
         for idx, year_day in enumerate(YEAR_DAYS):
             if offset < year_day:
@@ -511,6 +510,8 @@ def year_info_to_year_day(year_info: int) -> int:
     return res
 
 YEAR_DAYS: list[int] = [year_info_to_year_day(x) for x in YEAR_INFOS]
+TOTAL_DAYS: int = sum(YEAR_DAYS)
+END_DATE: datetime.date = LunarDate._start_date + datetime.timedelta(days=TOTAL_DAYS)
 
 def day_to_lunar_date(offset: int) -> LunarDate:
     return LunarDate._from_offset(offset)
