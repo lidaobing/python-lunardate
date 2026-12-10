@@ -139,7 +139,30 @@ class LunarDate:
     day: int
     is_leap_month: bool
 
-    def __init__(self, year: int, month: int, day: int, is_leap_month: bool = False) -> None:
+    def __init__(self, year: int, month: int, day: int, is_leap_month: bool = False,
+                 *, isLeapMonth: Optional[bool] = None) -> None:
+        '''
+        >>> # the old keyword `isLeapMonth` still works, with a DeprecationWarning
+        >>> with warnings.catch_warnings(record=True) as caught:
+        ...     warnings.simplefilter('always')
+        ...     ld = LunarDate(1976, 8, 8, isLeapMonth=True)
+        >>> ld, caught[0].category.__name__
+        (LunarDate(1976, 8, 8, 1), 'DeprecationWarning')
+        >>> # the old attribute `isLeapMonth` can still be set
+        >>> ld = LunarDate(1976, 8, 8)
+        >>> with warnings.catch_warnings(record=True) as caught:
+        ...     warnings.simplefilter('always')
+        ...     ld.isLeapMonth = True
+        >>> ld, caught[0].category.__name__
+        (LunarDate(1976, 8, 8, 1), 'DeprecationWarning')
+        '''
+        if isLeapMonth is not None:
+            warnings.warn(
+                "isLeapMonth is deprecated, use is_leap_month instead",
+                DeprecationWarning,
+                stacklevel=2
+            )
+            is_leap_month = isLeapMonth
         self.year = year
         self.month = month
         self.day = day
@@ -154,6 +177,11 @@ class LunarDate:
     def isLeapMonth(self) -> bool:
         warnings.warn("use is_leap_month", DeprecationWarning)
         return self.is_leap_month
+
+    @isLeapMonth.setter
+    def isLeapMonth(self, value: bool) -> None:
+        warnings.warn("use is_leap_month", DeprecationWarning, stacklevel=2)
+        self.is_leap_month = bool(value)
 
     @staticmethod
     def leapMonthForYear(year: int) -> Optional[int]:
