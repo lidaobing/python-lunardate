@@ -311,10 +311,19 @@ class LunarDate:
             return LunarDate.from_solar_date(res.year, res.month, res.day)
         raise TypeError
 
-    def __rsub__(self, other: datetime.date) -> Union[datetime.timedelta, None]:
+    def __rsub__(self, other: datetime.date) -> datetime.timedelta:
+        '''
+        >>> lunar = LunarDate(2008, 9, 4)
+        >>> datetime.date(2008, 10, 3) - lunar
+        datetime.timedelta(days=1)
+        >>> 5 - lunar
+        Traceback (most recent call last):
+        ...
+        TypeError: unsupported operand type(s) for -: 'int' and 'LunarDate'
+        '''
         if isinstance(other, datetime.date):
             return other - self.to_solar_date()
-        return None
+        return NotImplemented
 
     def __add__(self, other: datetime.timedelta) -> LunarDate:
         if isinstance(other, datetime.timedelta):
