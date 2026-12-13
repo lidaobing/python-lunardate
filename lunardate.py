@@ -366,13 +366,25 @@ class LunarDate:
         '''
         >>> LunarDate.today() == 5
         False
+        >>> lunar = LunarDate(2008, 9, 4)
+        >>> solar = datetime.date(2008, 10, 2)
+        >>> lunar == solar
+        True
+        >>> solar == lunar
+        True
+        >>> lunar < solar, lunar <= solar, lunar > solar, lunar >= solar
+        (False, True, False, True)
+        >>> solar < lunar, solar <= lunar, solar > lunar, solar >= lunar
+        (False, True, False, True)
         '''
-        if not isinstance(other, LunarDate):
-            return False
+        if isinstance(other, LunarDate):
+            return self - other == datetime.timedelta(0)
+        if isinstance(other, datetime.date):
+            return self.to_solar_date() == other
 
-        return self - other == datetime.timedelta(0)
+        return False
 
-    def __lt__(self, other: LunarDate) -> bool:
+    def __lt__(self, other: Union[LunarDate, datetime.date]) -> bool:
         '''
         >>> LunarDate.today() < LunarDate.today()
         False
@@ -386,12 +398,12 @@ class LunarDate:
         except TypeError:
             raise TypeError("can't compare LunarDate to %s" % (type(other).__name__,))
 
-    def __le__(self, other: LunarDate) -> bool:
+    def __le__(self, other: Union[LunarDate, datetime.date]) -> bool:
         # needed because the default implementation tries equality first,
         # and that does not throw a type error
         return self < other or self == other
 
-    def __gt__(self, other: LunarDate) -> bool:
+    def __gt__(self, other: Union[LunarDate, datetime.date]) -> bool:
         '''
         >>> LunarDate.today() > LunarDate.today()
         False
@@ -402,7 +414,7 @@ class LunarDate:
         '''
         return not self <= other
 
-    def __ge__(self, other: LunarDate) -> bool:
+    def __ge__(self, other: Union[LunarDate, datetime.date]) -> bool:
         '''
         >>> LunarDate.today() >= LunarDate.today()
         True
