@@ -376,6 +376,11 @@ class LunarDate:
         (False, True, False, True)
         >>> solar < lunar, solar <= lunar, solar > lunar, solar >= lunar
         (False, True, False, True)
+        >>> # equal dates have the same hash, so they work in sets and as dict keys
+        >>> len({LunarDate(2008, 9, 4), LunarDate.from_solar_date(2008, 10, 2)})
+        1
+        >>> {LunarDate(1976, 8, 8, 1): 'leap'}[LunarDate(1976, 8, 8, True)]
+        'leap'
         '''
         if isinstance(other, LunarDate):
             return self - other == datetime.timedelta(0)
@@ -383,6 +388,10 @@ class LunarDate:
             return self.to_solar_date() == other
 
         return False
+
+    def __hash__(self) -> int:
+        # equal dates are the same solar day, so they get the same hash
+        return hash(self.to_solar_date())
 
     def __lt__(self, other: Union[LunarDate, datetime.date]) -> bool:
         '''
