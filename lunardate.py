@@ -284,6 +284,10 @@ class LunarDate:
         Traceback (most recent call last):
         ...
         ValueError: year out of range [1900, 2100)
+        >>> LunarDate(1, 2, 3).to_solar_date()
+        Traceback (most recent call last):
+        ...
+        ValueError: year out of range [1900, 2100)
         >>> LunarDate(2004, 1, 30).to_solar_date()
         Traceback (most recent call last):
         ...
