@@ -6,7 +6,7 @@ import re
 
 def get_version():
     with open(
-        os.path.join(os.path.dirname(__file__), "lunardate.py"),
+        os.path.join(os.path.dirname(__file__), "lunardate", "__init__.py"),
         "r",
         encoding="utf-8",
     ) as f:
@@ -17,7 +17,8 @@ def get_version():
 
 setup(name='lunardate',
       version=get_version(),
-      py_modules = ['lunardate'],
+      packages=['lunardate'],
+      package_data={'lunardate': ['py.typed']},
       description = 'A Chinese Calendar Library in Pure Python',
       long_description = open("README.md", "r", encoding="utf-8").read(),
       long_description_content_type="text/markdown",
@@ -38,6 +39,7 @@ setup(name='lunardate',
                      'Programming Language :: Python :: 3.13',
                      'Programming Language :: Python :: 3.14',
                      'Operating System :: OS Independent',
-                     'Topic :: Software Development :: Libraries :: Python Modules'
+                     'Topic :: Software Development :: Libraries :: Python Modules',
+                     'Typing :: Typed'
                      ]
       )

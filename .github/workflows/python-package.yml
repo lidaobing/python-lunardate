@@ -41,7 +41,15 @@ jobs:
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Type check with mypy
       run: |
-        mypy lunardate.py
+        mypy lunardate
     - name: Test with pytest
       run: |
-        python lunardate.py -v
+        python lunardate/__init__.py -v
+    - name: Type check the installed wheel
+      run: |
+        python -m pip wheel . --no-deps -w dist
+        python -m pip install --no-deps dist/*.whl
+        wheel_test_dir="$(mktemp -d)"
+        cd "$wheel_test_dir"
+        printf 'import lunardate\nreveal_type(lunardate.LunarDate.today())\n' > use.py
+        mypy use.py
