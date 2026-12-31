@@ -44,7 +44,7 @@ jobs:
         mypy lunardate
     - name: Test with pytest
       run: |
-        python -m lunardate -v
+        python lunardate/__init__.py -v
     - name: Type check the installed wheel
       run: |
         python -m pip wheel . --no-deps -w dist
